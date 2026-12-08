@@ -77,3 +77,22 @@
 | `business-case-th` | `w95/awesome-claude-corporate-skills` (`07-operations/business-case-builder`) | `PiNocPie/thai-claude-skills` | MIT | **ไม่แก้ไขตัวไฟล์เดิม** |
 
 > หมายเหตุ: จากการตรวจสอบ ณ วันที่ 4 ธันวาคม 2026 ลิงก์คลัง `https://github.com/PiNocPie/thai-claude-skills.git` ไม่สามารถเข้าถึงได้แล้ว (`Repository not found`) แต่ข้อความระบุที่มาต้นทางและ License MIT ยังคงปรากฏครบถ้วนใน `SKILL.md` ของแต่ละสกิล
+
+---
+
+## 6. `ui/ui-design-studio` — สกิลรวมสาย UI/UX (สังเคราะห์และจัดโครงสร้างโดยเรา)
+
+รวมสกิลสายออกแบบและพัฒนา UI 6 ตัวเข้าด้วยกันในโฟลเดอร์ [`ui/ui-design-studio/`](ui/ui-design-studio/SKILL.md) โดยแยกเป็น 2 โหมดหลัก (**Mode A: Build New UI** และ **Mode B: Redesign / Polish Existing UI**) พร้อมคงไฟล์ `SKILL.md`, `references/`, `scripts/`, `data/` และไฟล์ License ของแต่ละโมดูลไว้ใน `modules/`:
+
+| โมดูลย่อย (`modules/`) | แหล่งที่มา / ผู้พัฒนา | License ต้นทาง | บทบาทที่นำมาใช้ |
+| --- | --- | --- | --- |
+| `hallmark` | `Hallmark contributors` | MIT (`modules/hallmark/LICENSE`) | กฎคุณภาพขั้นต่ำ (The Floor), gates, และสคริปต์ `sloplint.mjs` |
+| `unslop` | Damir Sokolovsky (`heydamir/unslop`) | CC-BY-4.0 (ระบุผู้สร้างใน `SKILL.md`) | เวิร์กโฟลว์ตรวจและแก้หน้าตา AI-slop 9 ขั้นตอน + `snapshot.mjs` |
+| `ui-ux-pro-max` | `ui-ux-pro-max` local intelligence | — | ฐานข้อมูล `data/` และ `scripts/` ค้นหาสไตล์ คู่สี ฟอนต์ และแนวทาง UX |
+| `interface-kit` | `interface-kit` | — | แนวทาง Component, Accessibility, Motion และ Spatial craft |
+| `ui-styling` | `claudekit` (`ui-styling`) | MIT (`modules/ui-styling/LICENSE.txt`) | รูปแบบ `shadcn/ui`, Tailwind CSS, `canvas-fonts/` และ `scripts/` |
+| `frontend-design` | `frontend-design` | Apache-2.0 (`modules/frontend-design/LICENSE.txt`) | แนวทางวาง Aesthetic direction ให้หน้าเว็บมีเอกลักษณ์ |
+
+**ส่วนที่พัฒนาและจัดทำเพิ่มเติมใน `ui-design-studio`:**
+- เขียน [`SKILL.md`](ui/ui-design-studio/SKILL.md) กลางเพื่อแบ่งหน้าที่ชัดเจนระหว่างการสร้างหน้าเว็บใหม่กับงานรีดีไซน์หน้าเก่า
+- สร้าง [`references/frontend-ecosystem-stack.md`](ui/ui-design-studio/references/frontend-ecosystem-stack.md) รวมกฎเช็ก `package.json` ก่อนลงแพ็กเกจ, กฎรวมชุด `shadcn/ui` และลิงก์เอกสาร/`llms.txt` ของเครื่องมือ UI และ Animation/2D/3D (รวม 25 รายการ)

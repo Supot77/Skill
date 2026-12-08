@@ -1,10 +1,16 @@
-# Thai Document Skills Collection
+# Agent Skills Collection
 
-คลังรวม Agent Skills สำหรับงานเอกสาร ภาษาไทยเชิงวิชาการ รายงาน โครงการ และการเกลาสำนวนภาษาไทยให้เป็นธรรมชาติ (รวบรวมจากสกิลที่พัฒนา/ปรับปรุงเอง และสกิลต้นฉบับจากผู้พัฒนาชุมชนภายใต้ License MIT)
+คลังรวม Agent Skills สำหรับงานเอกสารภาษาไทยเชิงวิชาการ/โครงการ (`skills/`) และงานออกแบบพัฒนา UI (`ui/`) รวบรวมจากสกิลที่พัฒนา/สังเคราะห์เอง และสกิลโอเพนซอร์สจากชุมชนภายใต้ License ต้นทาง
 
 > หมายเหตุ: สกิลระดับระบบที่มีข้อจำกัดด้าน License เชิงพาณิชย์/ห้ามเผยแพร่ต่อ (เช่น `documents` และ `pdf` จาก OpenAI runtime) **ไม่ได้ถูกรวมไว้ในคลังนี้**
 
-## รายชื่อสกิลทั้งหมด (9 สกิล)
+## หมวด UI / Frontend (`ui/`)
+
+| สกิล | บทบาทหลัก | สถานะการพัฒนาในคลังนี้ | องค์ประกอบภายใน |
+| --- | --- | --- | --- |
+| [`ui-design-studio`](ui/ui-design-studio/SKILL.md) | สกิลรวมสาย UI/UX ครบวงจร (Build New UI + Redesign/Polish ลดหน้าตา AI-slop + คลัง Stack & Animation) | **สังเคราะห์และรวมโมดูลเอง** | รวม `hallmark`, `unslop`, `ui-ux-pro-max`, `interface-kit`, `ui-styling`, `frontend-design` และคู่มือ [`frontend-ecosystem-stack.md`](ui/ui-design-studio/references/frontend-ecosystem-stack.md) |
+
+## หมวดงานเอกสารและภาษาไทย (`skills/` — 9 สกิล)
 
 | สกิล | บทบาทหลัก | สถานะการพัฒนาในคลังนี้ | ที่มาต้นทาง |
 | --- | --- | --- | --- |
@@ -38,7 +44,7 @@
 
 ## การใช้งาน
 
-คัดลอกโฟลเดอร์สกิลที่ต้องการจาก `skills/<skill-name>` ไปวางในไดเรกทอรีสกิลของ Agent ที่ใช้งาน เช่น:
+คัดลอกโฟลเดอร์สกิลที่ต้องการจาก `skills/<skill-name>` หรือ `ui/<skill-name>` ไปวางในไดเรกทอรีสกิลของ Agent ที่ใช้งาน เช่น:
 - `.codex/skills/`
 - `.claude/skills/`
 - `.gemini/config/skills/`
