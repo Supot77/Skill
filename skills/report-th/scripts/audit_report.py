@@ -35,21 +35,63 @@ AUTHOR_RULES = {
     ('th', 'group'): r'(?:ผม|ดิฉัน|กระผม|ข้าพเจ้า)',
     ('th', 'individual'): r'คณะผู้จัดทำ|กลุ่มของเรา',
 }
+STAKEHOLDER_RULES = {
+    'th': [
+        (
+            'stakeholder_jargon',
+            r'\b(?:LLM|Zero-shot|Few-shot|fine-tun\w*|hyperparameter|clustering|multi-objective|prompt(?:ing)?|API|JSON|schema|backend|frontend)\b'
+            r'|ฝึก(?:และทดสอบ)?โมเดล|เทรนโมเดล|สคีมาฐานข้อมูล|แบ็กเอนด์|ฟรอนต์เอนด์',
+        ),
+    ],
+    'en': [
+        (
+            'stakeholder_jargon',
+            r'\b(?:LLM|Zero-shot|Few-shot|fine-tun\w*|hyperparameter|clustering|multi-objective|prompt(?:ing)?|API|JSON|schema|backend|frontend)\b',
+        ),
+    ],
+}
+
+
+def normalize_for_audit(text):
+    """Strip Thai ZWSP hints and normalize non-breaking hyphens so regex rules still match."""
+    if not text:
+        return text
+    return text.replace('\u200b', '').replace('\u2011', '-')
+
+
+def _extract_docx_paragraph_text(par, w_ns):
+    """Extract paragraph text cleanly while turning Word soft breaks into newlines."""
+    t_tag = f'{{{w_ns}}}t'
+    br_tag = f'{{{w_ns}}}br'
+    tab_tag = f'{{{w_ns}}}tab'
+    parts = []
+    for node in par.iter():
+        if node.tag == t_tag and node.text:
+            parts.append(node.text)
+        elif node.tag == br_tag:
+            parts.append('\n')
+        elif node.tag == tab_tag:
+            parts.append('\t')
+    return normalize_for_audit(''.join(parts))
 
 
 def extract_units(path):
     suffix = path.suffix.lower()
     if suffix in {'.txt', '.md', '.markdown'}:
-        return [(f'line {i}', line) for i, line in enumerate(path.read_text(encoding='utf-8-sig').splitlines(), 1)]
+        return [
+            (f'line {i}', normalize_for_audit(line))
+            for i, line in enumerate(path.read_text(encoding='utf-8-sig').splitlines(), 1)
+        ]
     if suffix == '.docx':
-        ns = {'w': 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
+        w_ns = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
+        ns = {'w': w_ns}
         result = []
         with ZipFile(path) as archive:
             parts = [n for n in archive.namelist() if n == 'word/document.xml' or re.fullmatch(r'word/(?:header|footer)\d+\.xml', n)]
             for part in parts:
                 tree = ET.fromstring(archive.read(part))
                 for i, par in enumerate(tree.findall('.//w:p', ns), 1):
-                    value = ''.join(t.text or '' for t in par.findall('.//w:t', ns))
+                    value = _extract_docx_paragraph_text(par, w_ns)
                     if value.strip():
                         result.append((f'{part} paragraph {i}', value))
         return result
@@ -63,7 +105,7 @@ def extract_units(path):
             text = page.extract_text() or ''
             if not text.strip():
                 raise ValueError(f'Page {page_no} has no extractable text. Inspect/OCR it with the appropriate PDF workflow; an empty scan is not a clean report.')
-            result.extend((f'page {page_no} line {i}', line) for i, line in enumerate(text.splitlines(), 1))
+            result.extend((f'page {page_no} line {i}', normalize_for_audit(line)) for i, line in enumerate(text.splitlines(), 1))
         return result
     raise ValueError('Use a UTF-8 .txt/.md file, .docx, or text-based .pdf.')
 
@@ -112,12 +154,15 @@ def _iter_thai_paragraphs(units):
         yield item
 
 
-def audit(units, language, author):
+def audit(units, language, author, audience='academic'):
     findings = []
     languages = ['th', 'en'] if language == 'both' else [language]
-    for location, value in units:
+    for location, raw_value in units:
+        value = normalize_for_audit(raw_value)
         for lang in languages:
             rules = list(RULES[lang])
+            if audience == 'stakeholder':
+                rules.extend(STAKEHOLDER_RULES.get(lang, []))
             if author != 'impersonal':
                 rules.append(('author_pronoun_review', AUTHOR_RULES[(lang, author)]))
             for category, pattern in rules:
@@ -125,7 +170,8 @@ def audit(units, language, author):
                     findings.append({'location': location, 'category': category, 'language': lang,
                         'match': match.group(0), 'excerpt': value[max(0, match.start()-55):match.end()+100]})
     if 'th' in languages:
-        for location, paragraph in _iter_thai_paragraphs(units):
+        normalized_units = [(loc, normalize_for_audit(val)) for loc, val in units]
+        for location, paragraph in _iter_thai_paragraphs(normalized_units):
             matches = list(THAI_OPENER_CONNECTIVES_RE.finditer(paragraph))
             if len(matches) >= 2:
                 terms = ', '.join(m.group(0) for m in matches)
@@ -147,17 +193,18 @@ def main(argv=None):
     default_language = 'th' if Path(__file__).resolve().parents[1].name == 'report-th' else 'en'
     parser.add_argument('--language', choices=['th', 'en', 'both'], default=default_language)
     parser.add_argument('--author', choices=['group', 'individual', 'impersonal'], default='group')
+    parser.add_argument('--audience', choices=['academic', 'stakeholder'], default='academic')
     parser.add_argument('--output', type=Path, help='Optional JSON output file; input is never changed.')
     args = parser.parse_args(argv)
     try:
         units = extract_units(args.report)
         if not any(value.strip() for _, value in units):
             raise ValueError('No report text was extracted. An empty scan cannot establish a clean report.')
-        findings = audit(units, args.language, args.author)
+        findings = audit(units, args.language, args.author, args.audience)
     except (OSError, ValueError, KeyError, ET.ParseError, BadZipFile) as exc:
         parser.exit(2, f'Cannot audit report: {exc}\n')
     result = {'file': str(args.report.resolve()), 'language': args.language, 'author': args.author,
-        'units_read': len(units), 'review_candidates': len(findings),
+        'audience': args.audience, 'units_read': len(units), 'review_candidates': len(findings),
         'interpretation': 'Review candidates only. Check context, quotations, references, forms, disclosure requirements and real actors. Zero matches does not prove factual correctness, authorship, natural prose or visual quality.',
         'findings': findings}
     rendered = json.dumps(result, ensure_ascii=False, indent=2)

@@ -1,6 +1,6 @@
 # Sources and adaptations
 
-These two report skills were created on 29 October 2026 from the user's report corrections and the installed skills listed below (with `report-th` updated on 2 December 2026 to integrate `thai-humanizer`). This is a synthesis of the relevant guidance, not a claim that every source provides the full reporting workflow. Source locations record what was read at creation or update time; discover current locations from the active skill catalog when using a specialist skill.
+These two report skills were created on 29 October 2026 from the user's report corrections and the installed skills listed below (updated on 2 December 2026 to integrate `thai-humanizer`, on 5 December 2026 with stakeholder/end-user mode and `.docx` `U+200B`/`U+2011` + Word COM rendering rules, and on 9 December 2026 to align `report-th` with merged `thai-prose-craft` `Academic long-form` and add explicit Thai layout/typography overrides over `documents`'s US-Letter/corporate defaults). This is a synthesis of the relevant guidance, not a claim that every source provides the full reporting workflow. Source locations record what was read at creation or update time; discover current locations from the active skill catalog when using a specialist skill.
 
 | Source | Guidance incorporated | Scope adaptation |
 | --- | --- | --- |

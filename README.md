@@ -10,37 +10,42 @@
 | --- | --- | --- | --- |
 | [`ui-design-studio`](ui/ui-design-studio/SKILL.md) | สกิลรวมสาย UI/UX ครบวงจร (Build New UI + Redesign/Polish ลดหน้าตา AI-slop + คลัง Stack & Animation) | **สังเคราะห์และรวมโมดูลเอง** | รวม `hallmark`, `unslop`, `ui-ux-pro-max`, `interface-kit`, `ui-styling`, `frontend-design` และคู่มือ [`frontend-ecosystem-stack.md`](ui/ui-design-studio/references/frontend-ecosystem-stack.md) |
 
-## หมวดงานเอกสารและภาษาไทย (`skills/` — 9 สกิล)
+## หมวดงานเอกสารและภาษาไทย (`skills/` — 10 สกิล: 7 สกิลใช้งานหลัก + 3 ต้นฉบับแยกตัว)
 
 | สกิล | บทบาทหลัก | สถานะการพัฒนาในคลังนี้ | ที่มาต้นทาง |
 | --- | --- | --- | --- |
-| [`report-th`](skills/report-th/SKILL.md) | จัดทำและตรวจรายงานภาษาไทย (Word / PDF / Markdown / Google Docs) แบบอิงหลักฐานและมุมผู้จัดทำ | **สร้างและปรับปรุงต่อยอดเอง** | สังเคราะห์จาก `report-writer-th`, `kien-thai`, `thai-humanizer`, `deslopify`, `citation-formatter-th`, แนวปฏิบัติ `documents`/`pdf` และข้อแก้ไขจริง |
+| [`report-th`](skills/report-th/SKILL.md) | จัดทำและตรวจรายงานภาษาไทย (Word / PDF / Markdown / Google Docs) แบบอิงหลักฐาน มุมผู้จัดทำ และมาตรฐานจัดหน้าไทย | **สร้างและปรับปรุงต่อยอดเอง** | สังเคราะห์จาก `report-writer-th`, `thai-prose-craft` (`kien-thai` + `thai-humanizer`), `deslopify`, `citation-formatter-th`, แนวปฏิบัติ `documents`/`pdf` และข้อแก้ไขจริง |
+| [`thai-prose-craft`](skills/thai-prose-craft/SKILL.md) | สกิลรวมการเขียน/เกลาภาษาไทยธรรมชาติ 7 เฟรม + 6 Register + ลบร่องรอย AI 17 รูปแบบ | **ควบรวมและปรับปรุง `SKILL.md` เอง** | ควบรวม [`chakrit/kien-thai`](https://github.com/chakrit/kien-thai) (MIT) + [`citelogics-th/thai-humanizer`](https://github.com/citelogics-th/thai-humanizer) (MIT) และคืนกฎครบชุดลง `SKILL.md` |
 | [`project-management-th`](skills/project-management-th/SKILL.md) | บริหารโครงการและซิงก์เอกสารติดตามงาน (`.xlsx`) กับรายงาน (Word/PDF) | **สร้างใหม่เอง (Original)** | พัฒนาขึ้นใหม่เองจากบทเรียนการทำโปรเจกต์และการตรวจเอกสาร PM |
-| [`kien-thai`](skills/kien-thai/SKILL.md) | ปรับโครงสร้างประโยคไทย 7 เฟรมให้อ่านลื่นแบบคนไทยเขียนจริง | ต้นฉบับเดิม (ไม่แก้ไข) | [`chakrit/kien-thai`](https://github.com/chakrit/kien-thai) (MIT) |
-| [`thai-humanizer`](skills/thai-humanizer/SKILL.md) | ตรวจจับและลบร่องรอย AI เฉพาะภาษาไทย 17 รูปแบบ + ลิสต์คำต้องห้าม | ต้นฉบับเดิม (ไม่แก้ไข) | [`citelogics-th/thai-humanizer`](https://github.com/citelogics-th/thai-humanizer) (MIT) |
-| [`report-writer-th`](skills/report-writer-th/SKILL.md) | โครงร่างเขียนรายงานวิชาภาษาไทยสำหรับนักศึกษา | ต้นฉบับเดิม (ไม่แก้ไข) | `PiNocPie/thai-claude-skills` ← [`VoltAgent/awesome-agent-skills` (`academic-report`)](https://github.com/VoltAgent/awesome-agent-skills/tree/main/skills/academic-report) (MIT) |
 | [`citation-formatter-th`](skills/citation-formatter-th/SKILL.md) | จัดรูปแบบรายการอ้างอิง APA / MLA / Chicago | ต้นฉบับเดิม (ไม่แก้ไข) | `PiNocPie/thai-claude-skills` ← [`VoltAgent/awesome-agent-skills` (`citation-formatter`)](https://github.com/VoltAgent/awesome-agent-skills/tree/main/skills/citation-formatter) (MIT) |
 | [`paper-summary-th`](skills/paper-summary-th/SKILL.md) | สรุปและตีความงานวิจัยภาษาอังกฤษเป็นภาษาไทย | ต้นฉบับเดิม (ไม่แก้ไข) | `PiNocPie/thai-claude-skills` ← [`VoltAgent/awesome-agent-skills` (`paper-summarizer`)](https://github.com/VoltAgent/awesome-agent-skills/tree/main/skills/paper-summarizer) (MIT) |
 | [`meeting-minutes-th`](skills/meeting-minutes-th/SKILL.md) | สรุปรายงานการประชุมพร้อม action items, owner และ deadline | ต้นฉบับเดิม (ไม่แก้ไข) | `PiNocPie/thai-claude-skills` ← [`VoltAgent/awesome-agent-skills` (`meeting-minutes`)](https://github.com/VoltAgent/awesome-agent-skills/tree/main/skills/meeting-minutes) (MIT) |
 | [`business-case-th`](skills/business-case-th/SKILL.md) | ร่างเอกสาร Business Case สำหรับเสนออนุมัติ | ต้นฉบับเดิม (ไม่แก้ไข) | `PiNocPie/thai-claude-skills` ← [`w95/awesome-claude-corporate-skills` (`business-case-builder`)](https://github.com/w95/awesome-claude-corporate-skills/tree/main/07-operations/business-case-builder) (MIT) |
+| [`kien-thai`](skills/kien-thai/SKILL.md) | *(ต้นฉบับแยกตัว)* ปรับโครงสร้างประโยคไทย 7 เฟรม (ควบรวมเข้า `thai-prose-craft` แล้ว) | ต้นฉบับเดิม (คงไว้เพื่ออ้างอิง) | [`chakrit/kien-thai`](https://github.com/chakrit/kien-thai) (MIT) |
+| [`thai-humanizer`](skills/thai-humanizer/SKILL.md) | *(ต้นฉบับแยกตัว)* ลบร่องรอย AI ภาษาไทย 17 รูปแบบ (ควบรวมเข้า `thai-prose-craft` แล้ว) | ต้นฉบับเดิม (คงไว้เพื่ออ้างอิง) | [`citelogics-th/thai-humanizer`](https://github.com/citelogics-th/thai-humanizer) (MIT) |
+| [`report-writer-th`](skills/report-writer-th/SKILL.md) | *(ต้นฉบับแยกตัว)* โครงร่างเขียนรายงานวิชาภาษาไทยสำหรับนักศึกษา (ผนวกเข้า `report-th` แล้ว) | ต้นฉบับเดิม (คงไว้เพื่ออ้างอิง) | `PiNocPie/thai-claude-skills` ← [`VoltAgent/awesome-agent-skills` (`academic-report`)](https://github.com/VoltAgent/awesome-agent-skills/tree/main/skills/academic-report) (MIT) |
 
 รายละเอียดที่มาต้นทางและการเปรียบเทียบความแตกต่างทั้งหมดดูได้ที่ [PROVENANCE.md](PROVENANCE.md)
 
 ## สรุปการปรับปรุงสำคัญของเรา
 
 1. **`report-th` (สังเคราะห์และต่อยอดอย่างเป็นระบบ)**
-   - ยกระดับจากคำแนะนำสั้น ๆ ของ `report-writer-th` ให้มี **Rubric-to-Evidence Ledger**, **มุมมองผู้จัดทำ** (`เรา/คณะผู้จัดทำ` หรือ `ผู้จัดทำ`) และแยกผล `validation` ออกจาก `test`
-   - รวมกฎจาก `kien-thai` (`Academic long-form`) และ `thai-humanizer` เข้าด้วยกันโดยให้กฎวิชาการของ `report-th` อยู่เหนือกว่า (ไม่ลดทอนเป็นภาษากันเอง ไม่เติมครับ/ค่ะ ไม่ตัด hedging ทางสถิติ และไม่แก้ข้อความอ้างอิงตรงในภาคผนวก)
-   - พัฒนา [`scripts/audit_report.py`](skills/report-th/scripts/audit_report.py) ตรวจ `.txt`, `.md`, `.docx`, `.pdf` สำหรับชี้จุดตรวจซ้ำ รวมถึงตรวจคลัสเตอร์คำเชื่อมหัวประโยคภาษาไทย (`connective_cluster` ≥ 2 คำในย่อหน้าเดียว), `format_slop`, `register_review` และ `outside_author`
-   - เพิ่มคู่มือเทคนิคการจัดย่อหน้ากระจายไทยใน Word / Google Docs (`WD_ALIGN_PARAGRAPH.THAI_JUSTIFY` + แทรก `U+200B` เฉพาะช่วงตัวอักษรไทยด้วย PyThaiNLP `newmm` + `w:lang th-TH`) ใน [`references/evidence-and-delivery.md`](skills/report-th/references/evidence-and-delivery.md) เพื่อแก้ปัญหาตัวอักษรถูกยืดห่างหรือตัดขาดกลางคำ
-   - เชื่อมต่อแบบมีเงื่อนไขกับ `project-management-th` เมื่อรายงานมีเนื้อหาการบริหารโครงการ และเพิ่มกฎความสม่ำเสมอของป้ายสถานะในตารางและการตัดรหัสอ้างอิงภายในไฟล์ที่ไม่ใช่อ้างอิงทางวิชาการ
+   - ยกระดับและรวมข้อดีของ `report-writer-th` เพิ่ม **Rubric-to-Evidence Ledger**, **มุมมองผู้จัดทำ**, โหมดเอกสารฝั่งลูกค้า/ผู้มีส่วนได้ส่วนเสีย (`--audience stakeholder`), การขอเอกสารแบบยืดหยุ่น และแยกผล `validation` ออกจาก `test`
+   - เชื่อมกับ `thai-prose-craft` โดยกำหนดระดับ **`Academic long-form`** (หรือภาษาปฏิบัติงานสำหรับลูกค้า) และให้กฎวิชาการของ `report-th` อยู่เหนือกว่า (ไม่เติมครับ/ค่ะ ไม่ตัด hedging ทางสถิติ และไม่แก้ข้อความอ้างอิงตรงในภาคผนวก)
+   - พัฒนา [`scripts/audit_report.py`](skills/report-th/scripts/audit_report.py) ตรวจ `.txt`, `.md`, `.docx`, `.pdf` (รองรับ `--audience stakeholder` และ normalize `U+200B`/`U+2011`) รวมถึงตรวจ `connective_cluster` ≥ 2 คำในย่อหน้าเดียว, `format_slop`, `register_review` และ `outside_author`
+   - เพิ่ม **มาตรฐานการจัดหน้าแบบเอกสารไทยเหนือค่าเริ่มต้นสากลของ `documents`** ใน [`references/evidence-and-delivery.md`](skills/report-th/references/evidence-and-delivery.md): กระดาษ **A4**, ขอบกระดาษไทย, ฟอนต์ `TH Sarabun New`/`TH SarabunPSK` 16 pt (หรือ `Sarabun`), ย่อหน้าบรรทัดแรกในเนื้อหาวิชาการ/ราชการไทย, ตารางพื้นขาวเรียบง่าย, วันที่ `พ.ศ.`, ปกและเลขหน้าแบบไทย, การกระจายไทย `WD_ALIGN_PARAGRAPH.THAI_JUSTIFY` + `U+200B` (`newmm`) + `U+2011`, และวิธีส่งออกผ่าน Word COM บน Windows อย่างปลอดภัย
+   - เชื่อมต่อแบบมีเงื่อนไขกับ `project-management-th` เมื่อรายงานมีเนื้อหาการบริหารโครงการ
 
-2. **`project-management-th` (สร้างใหม่)**
+2. **`thai-prose-craft` (ควบรวมและกู้คืนกฎครบชุด)**
+   - รวมโฟลเดอร์ `references/` และ `scripts/` ของ `kien-thai` และ `thai-humanizer` เข้าไว้ด้วยกันอย่างครบถ้วน
+   - ปรับ [`SKILL.md`](skills/thai-prose-craft/SKILL.md) ใหม่จากฉบับย่อ 32 บรรทัดให้กลับมาครบ **7 เฟรม (`f1`–`f7`)**, **6 Register families + Person deixis**, โควตาคำเชื่อม, กฎ `no-recap-close`, **AI-tell ครบ 17 รูปแบบ**, กฎ Override สำหรับเอกสารทางการ, และชี้เชื่อมครบทุกไฟล์ใน `references/`
+
+3. **`project-management-th` (สร้างใหม่)**
    - ออกแบบวงจรบริหารโครงการ 5 ขั้น (`วางแผน → ติดตาม → ตอบสนอง → ตรวจยืนยัน → เรียนรู้`) ที่ผูกกับงานเอกสารจริง
    - เน้น **Single Source of Truth** ระหว่างสเปรดชีตติดตามงาน (`.xlsx` / Gantt) กับรายงาน (Word/PDF), Risk พร้อม Trigger เชิงตัวเลข, AC/DoD ที่วัดผลได้, Decision Log ที่บันทึกแม้กรณี "คงแผน", Cross-Owner Check และ Keep/Problem/Try
 
-3. **สกิลต้นฉบับจากภายนอก 7 ตัว (`kien-thai`, `thai-humanizer` และชุด 5 สกิลจาก `PiNocPie`)**
-   - คงไฟล์ต้นฉบับไว้ครบถ้วนโดยไม่ได้แก้ไขไฟล์ภายใน เพื่อรักษาความถูกต้องของต้นทางและ License MIT ของผู้สร้างเดิม แล้วนำแนวคิดมาเชื่อมต่อและควบคุมขอบเขตการใช้งานผ่าน `report-th`
+4. **สกิลต้นฉบับจากภายนอกที่คงไฟล์เดิมไว้ (`kien-thai`, `thai-humanizer` และชุด 5 สกิลจาก `PiNocPie`)**
+   - คงไฟล์ต้นฉบับไว้ครบถ้วนโดยไม่ได้แก้ไขไฟล์ภายใน เพื่อรักษาความถูกต้องของต้นทางและ License MIT ของผู้สร้างเดิม
 
 ## การใช้งาน
 
