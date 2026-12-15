@@ -100,6 +100,25 @@ def shape_thai(text: str) -> str:
 
 4. **Table spacing, OOXML pagination & structured cells**: Put spaces around slashes (` / `) in slashed phrases inside narrow table cells, and keep long unbreakable filenames/URLs inside metadata tables, table captions, or appendices rather than mid-sentence justified Thai prose. Set `w:tblHeader` on the header row (so multi-page tables repeat headers cleanly), `w:cantSplit` on every row, and fixed layout (`w:tblLayout="fixed"` + `w:tblGrid` widths matching the printable page width). Rebalance column widths generously for explanation/purpose columns, use mixed bold lead-ins + regular body runs (`ทางเลือกที่ยืดหยุ่น: `, `วัตถุประสงค์: `, `การนำไปใช้: `) separated by `\n` (`<w:br/>`) inside multi-part cells, and visually inspect every rendered page PNG after building.
 
+### Integrating `documents` OOXML & QA scripts with `report-th`
+
+When `documents` is installed alongside `report-th`, reuse its deterministic OOXML and QA utilities instead of re-implementing XML edits by hand, while keeping `report-th`'s Thai layout rules above `documents`'s Western defaults:
+
+| Need | `documents` utility / guide | `report-th` rule / override |
+| --- | --- | --- |
+| Supplied `.docx` template | `template-distill.md` → `template-create.md` | Keep the template's page/font/style system intact |
+| Headings & Table of Contents | `scripts/heading_audit.py`, `scripts/insert_toc.py` | Check H1–H3 hierarchy before inserting TOC |
+| Mixed portrait/landscape & headers | `scripts/section_audit.py` | Verify `Link to Previous` and page numbers on A4 Landscape sections |
+| Style & multi-page table QA | `scripts/style_lint.py`, `scripts/a11y_audit.py --fix_table_headers` | Ensure `w:tblHeader` and clean Thai table borders |
+| Captions & cross-references | `scripts/captions_and_crossrefs.py`, `scripts/fields_materialize.py` | Use Thai labels (`ตารางที่`, `รูปที่`) and materialize before PDF QA |
+| Revision comparison | `scripts/render_and_diff.py` | Compare old vs revised page PNGs after Thai wording/layout edits |
+| Pre-delivery metadata cleanup | `scripts/privacy_scrub.py` | Strip personal metadata / `rsid*` before external submission |
+| Google Docs import | `scripts/google_docs_title_sanitize.py` | Strip Word `Title` blue-rule residue before Drive import |
+
+**Runtime & Unicode overrides:**
+- `U+200B` (Thai `newmm` word hints) and `U+2011` (non-breaking hyphens in codes/ranges) **override `documents`'s "Prefer ASCII punctuation" rule**.
+- Outside a Codex container (e.g., Windows / Antigravity), skip Codex-only preflight (`container_tools/mark_artifact_operation_started.mjs`, `/mnt/data/` paths) and run scripts with the active Python `.venv`, using Word COM (below) or local LibreOffice for visual PNG/PDF QA.
+
 ### Safe DOCX-to-PDF rendering and lock handling on Windows (Word COM)
 
 When LibreOffice (`soffice.exe`) is unavailable on Windows and Microsoft Word COM is used for visual QA:
@@ -108,3 +127,5 @@ When LibreOffice (`soffice.exe`) is unavailable on Windows and Microsoft Word CO
 2. **Silence dialogs & update fields before export**: Set `$wordApp.Visible = $false`, `$wordApp.DisplayAlerts = 0`, `$wordApp.AutomationSecurity = 3`, open read-only (`$false, $true`), then call `$doc.Fields.Update()`, update footer `Fields` across sections (otherwise `PAGE / NUMPAGES` footers stay frozen at `1 / 1`), and call `$doc.Repaginate()` before `$doc.ExportAsFixedFormat($pdfPath, 17)`.
 3. **Preserve interactive user Word windows**: Check `$initialDocs = $wordApp.Documents.Count` before opening the temporary document and only call `$wordApp.Quit(...)` when `$initialDocs -eq 0` (never blindly terminate all `WINWORD.EXE` processes).
 4. **Target lock recovery**: If saving the final `.docx` raises `PermissionError` because the user has it open in Word, keep the verified staged copy alongside the updated Markdown source, report that Word is holding a write lock, and wait for the user to close Word before overwriting rather than forcing Word closed.
+
+For PowerPoint COM export, ZWSP-aware DOCX editing (`\u200b` / `keep_with_next` / `ข้อ N` cross-ref checks), pre-render internal-tag cleanup, and patching Thai text inside embedded `mxfile` PNG diagrams, see [windows-office-and-docx-qa.md](windows-office-and-docx-qa.md).
