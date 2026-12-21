@@ -37,3 +37,10 @@ Use when cleaning up vibecoded or AI-looking UIs (glows, gradient text, emoji ba
 - `modules/interface-kit/` — Accessibility, motion, spatial design, component craft (`references/`)
 - `modules/ui-styling/` — shadcn/ui, Tailwind CSS, canvas styling (`references/`, `scripts/`)
 - `modules/frontend-design/` — High-craft distinctive aesthetic direction
+
+## Field-Tested Mobile & Live-State UI Patterns
+- **Keyboard-Open Mobile Budget (`390×500`):** Never rely solely on `390×844` tall mobile viewports when forms or sticky bottom docks exist. Verify `submitTop >= stageBottom` at `390×500`, place transient alerts in `position: fixed` toasts clearing `.site-header` (`top >= headerBottom`), and order secondary in-flow notices *below* the sticky dock so nothing clips behind it.
+- **Zero-Scroll Multi-Actor Overview:** When tracking 4–8 active participants/turns on mobile, use a compact adaptive grid (`cols-2`/`cols-3`/`cols-4`) instead of a horizontal scroll strip.
+- **Multi-Channel State Separation:** Give active turn, waiting, urgent (`<=5s`), paused/review, eliminated, and victory distinct non-ambiguous color tokens across the focal stage, input dock, list badges, result cards, `<title>`, and optional muteable audio/haptic cues. Replace unusable inputs for eliminated/read-only actors with a clear status banner rather than a greyed-out "waiting" input.
+- **CSS Render Safeguards:** Start re-mount swap `@keyframes` at `opacity >= 0.85` (never `opacity: 0`) to prevent blank flashes during rapid state flips, and enable `flex-wrap: wrap` with wrapping badges (`white-space: normal`) inside narrow `390px` card headers so Thai headings never stack awkwardly.
+- **Concept-First Redesigns:** For major mobile/layout overhauls, present 2–3 distinct visual/interactive HTML concepts before committing full codebase changes.

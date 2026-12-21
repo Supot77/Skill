@@ -8,14 +8,16 @@
 
 | สกิล | บทบาทหลัก | สถานะการพัฒนาในคลังนี้ | องค์ประกอบภายใน |
 | --- | --- | --- | --- |
-| [`ui-design-studio`](ui/ui-design-studio/SKILL.md) | สกิลรวมสาย UI/UX ครบวงจร (Build New UI + Redesign/Polish ลดหน้าตา AI-slop + คลัง Stack & Animation) | **สังเคราะห์และรวมโมดูลเอง** | รวม `hallmark`, `unslop`, `ui-ux-pro-max`, `interface-kit`, `ui-styling`, `frontend-design` และคู่มือ [`frontend-ecosystem-stack.md`](ui/ui-design-studio/references/frontend-ecosystem-stack.md) |
+| [`ui-design-studio`](ui/ui-design-studio/SKILL.md) | สกิลรวมสาย UI/UX ครบวงจร (Build New UI + Redesign/Polish ลดหน้าตา AI-slop + คลัง Stack & Animation + Mobile/Live-State Patterns) | **สังเคราะห์และรวมโมดูลเอง** | รวม `hallmark`, `unslop`, `ui-ux-pro-max`, `interface-kit`, `ui-styling`, `frontend-design` และคู่มือ [`frontend-ecosystem-stack.md`](ui/ui-design-studio/references/frontend-ecosystem-stack.md) |
 
-## หมวดงานเอกสารและภาษาไทย (`skills/` — 10 สกิล: 7 สกิลใช้งานหลัก + 3 ต้นฉบับแยกตัว)
+## หมวดงานเอกสารและภาษา (`skills/` — 12 สกิล: 9 สกิลใช้งานหลัก + 3 ต้นฉบับแยกตัว)
 
 | สกิล | บทบาทหลัก | สถานะการพัฒนาในคลังนี้ | ที่มาต้นทาง |
 | --- | --- | --- | --- |
 | [`report-th`](skills/report-th/SKILL.md) | จัดทำและตรวจรายงานภาษาไทย (Word / PDF / Markdown / Google Docs) แบบอิงหลักฐาน มุมผู้จัดทำ และมาตรฐานจัดหน้าไทย | **สร้างและปรับปรุงต่อยอดเอง** | สังเคราะห์จาก `report-writer-th`, `thai-prose-craft` (`kien-thai` + `thai-humanizer`), `deslopify`, `citation-formatter-th`, แนวปฏิบัติ `documents`/`pdf` และข้อแก้ไขจริง |
+| [`report-en`](skills/report-en/SKILL.md) | จัดทำและตรวจรายงานภาษาอังกฤษ (Word / PDF / Markdown / Google Docs) แบบอิงหลักฐานและมุมผู้จัดทำ | **สร้างและปรับปรุงต่อยอดเอง** | คู่ขนานของ `report-th` สำหรับรายงานภาษาอังกฤษ สังเคราะห์แนวปฏิบัติร่วมกับ `deslopify`, `citation-formatter-th` และข้อแก้ไขจริง |
 | [`thai-prose-craft`](skills/thai-prose-craft/SKILL.md) | สกิลรวมการเขียน/เกลาภาษาไทยธรรมชาติ 7 เฟรม + 6 Register + ลบร่องรอย AI 17 รูปแบบ | **ควบรวมและปรับปรุง `SKILL.md` เอง** | ควบรวม [`chakrit/kien-thai`](https://github.com/chakrit/kien-thai) (MIT) + [`citelogics-th/thai-humanizer`](https://github.com/citelogics-th/thai-humanizer) (MIT) และคืนกฎครบชุดลง `SKILL.md` |
+| [`deslopify`](skills/deslopify/SKILL.md) | เกลาสำนวนภาษาอังกฤษที่ดูเป็น AI ให้เป็นธรรมชาติโดยคงโครงสร้าง Markdown และข้อเท็จจริง | ซิงก์จากเครื่อง (รวมสคริปต์และชุดทดสอบ) | `JuliusBrussee/skills` (`deslopify`) |
 | [`project-management-th`](skills/project-management-th/SKILL.md) | บริหารโครงการและซิงก์เอกสารติดตามงาน (`.xlsx`) กับรายงาน (Word/PDF) | **สร้างใหม่เอง (Original)** | พัฒนาขึ้นใหม่เองจากบทเรียนการทำโปรเจกต์และการตรวจเอกสาร PM |
 | [`citation-formatter-th`](skills/citation-formatter-th/SKILL.md) | จัดรูปแบบรายการอ้างอิง APA / MLA / Chicago | ต้นฉบับเดิม (ไม่แก้ไข) | `PiNocPie/thai-claude-skills` ← [`VoltAgent/awesome-agent-skills` (`citation-formatter`)](https://github.com/VoltAgent/awesome-agent-skills/tree/main/skills/citation-formatter) (MIT) |
 | [`paper-summary-th`](skills/paper-summary-th/SKILL.md) | สรุปและตีความงานวิจัยภาษาอังกฤษเป็นภาษาไทย | ต้นฉบับเดิม (ไม่แก้ไข) | `PiNocPie/thai-claude-skills` ← [`VoltAgent/awesome-agent-skills` (`paper-summarizer`)](https://github.com/VoltAgent/awesome-agent-skills/tree/main/skills/paper-summarizer) (MIT) |

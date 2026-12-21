@@ -110,5 +110,14 @@
 | `frontend-design` | `frontend-design` | Apache-2.0 (`modules/frontend-design/LICENSE.txt`) | แนวทางวาง Aesthetic direction ให้หน้าเว็บมีเอกลักษณ์ |
 
 **ส่วนที่พัฒนาและจัดทำเพิ่มเติมใน `ui-design-studio`:**
-- เขียน [`SKILL.md`](ui/ui-design-studio/SKILL.md) กลางเพื่อแบ่งหน้าที่ชัดเจนระหว่างการสร้างหน้าเว็บใหม่กับงานรีดีไซน์หน้าเก่า
+- เขียน [`SKILL.md`](ui/ui-design-studio/SKILL.md) กลางเพื่อแบ่งหน้าที่ชัดเจนระหว่างการสร้างหน้าเว็บใหม่กับงานรีดีไซน์หน้าเก่า พร้อมเพิ่มหมวด **Field-Tested Mobile & Live-State UI Patterns** (เช็ก `390×500` ตอนเปิดคีย์บอร์ด, grid สำหรับ multi-actor, การแยกสถานะด้วยสี, `@keyframes` กันหน้าจอกะพริบ, และแนวทาง concept-first redesign)
 - สร้าง [`references/frontend-ecosystem-stack.md`](ui/ui-design-studio/references/frontend-ecosystem-stack.md) รวมกฎเช็ก `package.json` ก่อนลงแพ็กเกจ, กฎรวมชุด `shadcn/ui` และลิงก์เอกสาร/`llms.txt` ของเครื่องมือ UI และ Animation/2D/3D (รวม 25 รายการ)
+
+---
+
+## 8. `report-en` และ `deslopify` (ซิงก์เพิ่มจากเครื่อง — 21 ธันวาคม 2026)
+
+| สกิล | แหล่งที่มา / ผู้พัฒนา | องค์ประกอบที่ซิงก์ | หมายเหตุ |
+| --- | --- | --- | --- |
+| [`report-en`](skills/report-en/SKILL.md) | สร้างและสังเคราะห์คู่ขนานกับ `report-th` (29 ต.ค. 2026) | `SKILL.md`, `agents/openai.yaml`, `references/evidence-and-delivery.md`, `references/sources-and-adaptations.md`, `scripts/audit_report.py` (5 ไฟล์) | บันทึกที่มาครบถ้วนใน [`skills/report-en/references/sources-and-adaptations.md`](skills/report-en/references/sources-and-adaptations.md) ไม่รวมซอร์สของ OpenAI runtime |
+| [`deslopify`](skills/deslopify/SKILL.md) | `JuliusBrussee/skills` (`deslopify`) | `SKILL.md`, `cli.py`, `core.py`, `references/`, `scripts/`, `tests/` (32 ไฟล์) | คัดกรองไม่รวม `__pycache__/`, `*.pyc`, และ `.DS_Store` |
