@@ -121,3 +121,11 @@
 | --- | --- | --- | --- |
 | [`report-en`](skills/report-en/SKILL.md) | สร้างและสังเคราะห์คู่ขนานกับ `report-th` (29 ต.ค. 2026) | `SKILL.md`, `agents/openai.yaml`, `references/evidence-and-delivery.md`, `references/sources-and-adaptations.md`, `scripts/audit_report.py` (5 ไฟล์) | บันทึกที่มาครบถ้วนใน [`skills/report-en/references/sources-and-adaptations.md`](skills/report-en/references/sources-and-adaptations.md) ไม่รวมซอร์สของ OpenAI runtime |
 | [`deslopify`](skills/deslopify/SKILL.md) | `JuliusBrussee/skills` (`deslopify`) | `SKILL.md`, `cli.py`, `core.py`, `references/`, `scripts/`, `tests/` (32 ไฟล์) | คัดกรองไม่รวม `__pycache__/`, `*.pyc`, และ `.DS_Store` |
+
+---
+
+## 9. `video/video-editor` (ซิงก์เพิ่มจากเครื่อง — 23 ธันวาคม 2026)
+
+| สกิล | องค์ประกอบที่ซิงก์ | ความสามารถหลัก | หมายเหตุ |
+| --- | --- | --- | --- |
+| [`video-editor`](video/video-editor/SKILL.md) | `SKILL.md`, `references/scripted-pipeline-and-qa.md`, `scripts/clip_helper.py` (3 ไฟล์) | ตัดต่อวิดีโอบนเครื่องด้วย `FFmpeg`, `auto-editor`, และ Python (trim, merge, reframe 9:16 crop/blur, auto-cut silence, แปลง `.MOV`→`.MP4`, แยก/เปลี่ยนเสียง, ฝังซับไตเติล) + แนวทางซิงก์ `.srt`/`.ass` และ QA | ตรวจสอบแล้วไม่มี path เฉพาะเครื่องหรือข้อมูลส่วนตัว; ใช้ `shutil.which` / `imageio_ffmpeg` fallback |

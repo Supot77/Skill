@@ -1,8 +1,14 @@
 # Agent Skills Collection
 
-คลังรวม Agent Skills สำหรับงานเอกสารภาษาไทยเชิงวิชาการ/โครงการ (`skills/`) และงานออกแบบพัฒนา UI (`ui/`) รวบรวมจากสกิลที่พัฒนา/สังเคราะห์เอง และสกิลโอเพนซอร์สจากชุมชนภายใต้ License ต้นทาง
+คลังรวม Agent Skills สำหรับงานเอกสารภาษาไทย/อังกฤษ (`skills/`), งานออกแบบพัฒนา UI (`ui/`), และงานตัดต่อวิดีโอบนเครื่อง (`video/`) รวบรวมจากสกิลที่พัฒนา/สังเคราะห์เอง และสกิลโอเพนซอร์สจากชุมชนภายใต้ License ต้นทาง
 
 > หมายเหตุ: สกิลระดับระบบที่มีข้อจำกัดด้าน License เชิงพาณิชย์/ห้ามเผยแพร่ต่อ (เช่น `documents` และ `pdf` จาก OpenAI runtime) **ไม่ได้ถูกรวมไว้ในคลังนี้**
+
+## หมวดตัดต่อวิดีโอบนเครื่อง (`video/`)
+
+| สกิล | บทบาทหลัก | สถานะการพัฒนาในคลังนี้ | องค์ประกอบภายใน |
+| --- | --- | --- | --- |
+| [`video-editor`](video/video-editor/SKILL.md) | ตัด, trim, merge, แปลง 16:9→9:16 (Shorts/TikTok), ตัดช่วงเงียบ (dead air), แปลง `.MOV`→`.MP4`, แยก/เปลี่ยนเสียง และฝังซับไตเติลบนเครื่องด้วย `FFmpeg`, `auto-editor`, และ Python | ซิงก์จากเครื่อง (ไม่มีข้อมูลส่วนตัว/path ตายตัว) | `SKILL.md`, [`references/scripted-pipeline-and-qa.md`](video/video-editor/references/scripted-pipeline-and-qa.md), [`scripts/clip_helper.py`](video/video-editor/scripts/clip_helper.py) |
 
 ## หมวด UI / Frontend (`ui/`)
 
@@ -51,7 +57,7 @@
 
 ## การใช้งาน
 
-คัดลอกโฟลเดอร์สกิลที่ต้องการจาก `skills/<skill-name>` หรือ `ui/<skill-name>` ไปวางในไดเรกทอรีสกิลของ Agent ที่ใช้งาน เช่น:
+คัดลอกโฟลเดอร์สกิลที่ต้องการจาก `skills/<skill-name>`, `ui/<skill-name>` หรือ `video/<skill-name>` ไปวางในไดเรกทอรีสกิลของ Agent ที่ใช้งาน เช่น:
 - `.codex/skills/`
 - `.claude/skills/`
 - `.gemini/config/skills/`
