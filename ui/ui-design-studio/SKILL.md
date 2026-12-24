@@ -21,13 +21,27 @@ Unified skill combining six specialized UI/UX skills into two clear workflows: *
 3. **Component, Stack & Accessibility Craft:** Check `references/frontend-ecosystem-stack.md` (project `package.json` first, `shadcn/ui` umbrella rules, and live `llms.txt`/docs links for Motion, Magic UI, Recharts, dnd kit, etc.), and follow `modules/interface-kit/SKILL.md` and `modules/ui-styling/SKILL.md` (shadcn/ui + Tailwind v4 patterns, semantic contrast, keyboard navigation).
 4. **Lint before handoff:** If Node is available, run `node modules/hallmark/scripts/sloplint.mjs <output> --render` and fix every `FAIL`.
 
-### Mode B: Redesign / Polish Existing UI (`unslop`)
-Use when cleaning up vibecoded or AI-looking UIs (glows, gradient text, emoji badges, `"New ✨"` pills, uppercase tracked labels, uneven spacing).
-1. **Capture & Inspect:** Render the current screen (or capture live HTML via `node modules/unslop/scripts/snapshot.mjs <url> unslop/original.html`).
-2. **Audit:** Check against `modules/unslop/references/signs.md` (plus `rtl.md` / `cjk.md` if applicable) and decide between *Light Polish* vs *Full Redesign*.
-3. **Fix in 9 Passes (in order):**
+### Mode B: Redesign / Anti-Slop Transformation (`unslop` + `frontend-design` + `ui-ux-pro-max`)
+Use when cleaning up vibecoded or AI-looking UIs (glows, gradient text, emoji badges, `"New ✨"` pills, uppercase tracked labels, identical rounded card grids, uneven spacing).
+
+> **Why `unslop` alone feels timid:** `unslop` defaults to preserving existing layout, section order, and palette—which can turn purple-gradient slop into a sterile grey template. Pair `unslop` (strips defects) with `frontend-design` + `ui-ux-pro-max` (injects unmistakable identity).
+
+1. **Pick Intensity (Default = Transform):**
+   - **Polish (only if explicitly asked to keep layout / tweak lightly):** Keep skeleton & palette; fix spacing, contrast, icons, and copy only.
+   - **Transform (default for "unslop / แก้ slop / redesign / ทำให้ต่างชัด"):** Explicitly break free from the old layout skeleton while preserving real product features, routes, and facts. For major overhauls, propose 2–3 distinct visual/interactive directions (or HTML concepts) before editing the whole codebase.
+2. **Capture & Audit:** Render the current screen (`before` screenshot or `node modules/unslop/scripts/snapshot.mjs <url> unslop/original.html`), list concrete slop signs from `modules/unslop/references/signs.md`, **and** flag 2nd-order AI defaults from `modules/frontend-design/SKILL.md` (do **not** swap purple slop for generic Inter+grey, warm-cream `#F4F1EA` + terracotta `#D97757`, near-black + acid-green, or hairline broadsheet clones unless the brief asks for them).
+3. **Commit to a New Direction — Change at Least 4 of 5 Axes (Transform Mode):**
+   - **Silhouette & Layout Architecture:** Restructure container rhythm and composition (e.g., centered card-stack → asymmetric split, open editorial canvas, or focused workbench shell). Never keep the same repetitive box grid.
+   - **Color World & Polarity:** Build a deliberate palette grounded in the product's physical world; consider flipping light ↔ dark or shifting neutral tint meaningfully.
+   - **Typography Personality:** Replace unchosen defaults with an intentional font pairing from `modules/ui-ux-pro-max/` (matching Thai-native pairings for Thai copy) and decisive scale contrast—never relying on `800`/`900` weight or single-italic-word clichés.
+   - **One Focal Visual Moment:** Replace scattered glows/blobs/emoji cards with **one memorable centerpiece** (live interactive preview, crisp data visual, bespoke SVG/canvas scene, or scene-based hero) while keeping chrome quiet.
+   - **Copy & Signature Detail:** Strip hype/generic phrasing into crisp product-specific voice and introduce one restrained signature detail belonging only to this product.
+4. **Execute in 9 Passes (in order):**
    `Spacing -> Copy -> Typography -> Color -> Layout -> Icons -> Details -> Visuals -> Motion`
-   Keep chrome quiet (tinted neutrals + one accent) and concentrate visual richness into one memorable focal element.
+5. **Before/After Divergence Gate (Non-Negotiable):**
+   - Render the `after` screenshot and compare side-by-side with `before`.
+   - **Squint test (50% zoom):** If the redesigned screen still reads as "the same template with cleaner spacing/colors," **do not ship**—push layout silhouette, type scale, color polarity, or focal centerpiece further, then re-render.
+   - Run `node modules/hallmark/scripts/sloplint.mjs <output> --render` when Node is available and fix every `FAIL`.
 
 ## Bundled Modules & References
 - `references/frontend-ecosystem-stack.md` — Selection matrix, `shadcn/ui` umbrella rules, project-first lookup, Web Animation / 2D Canvas / 3D engines (`Anime.js`, `Lottie`, `Konva`, `Two.js`, `Proton`, `Three.js`, `Babylon.js`, `LUME`, `gifenc`), and live `llms.txt`/docs endpoints
