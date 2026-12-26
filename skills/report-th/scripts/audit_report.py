@@ -16,6 +16,8 @@ RULES = {
         ('stock_contrast', r'\bnot (?:just|only|merely|simply)\b[^.;\n]{2,90}\bbut\b|\bless about\b[^.;\n]{2,70}\bthan\b'),
         ('style_candidate', r'\b(?:delve|tapestry|seamless(?:ly)?|game.chang(?:er|ing)|holistic|synergy)\b|\bin today.s fast.paced\b|\bit.s worth noting\b'),
         ('unsupported_guarantee', r'\b100\s*%\s*(?:human.written|AI.free)\b|\bguaranteed to (?:pass|avoid) (?:an? )?AI detect\w*\b'),
+        ('plan_status_leak', r'(?:\bstatus\s*[:=-]\s*(?:open|closed?|wip|tbd|todo)\b|\(\s*(?:open|closed?|wip|tbd)\s*\)|\b(?:plan|action|item|issue|task|risk)\s+(?:is\s+)?(?:currently\s+)?(?:open|closed?)\b)'),
+        ('internal_ref_leak', r'(?:file:///|[A-Za-z]:\\(?:Users|Windows|Project|Projects|Desktop|Documents)\\|/mnt/data/|/Users/[^/\s]+/|\(\s*(?:L\d+|\d{1,2}:\d{2}(?::\d{2})?\s*[-–]\s*\d{1,2}:\d{2}(?::\d{2})?)\s*\)|\b(?:SW|AI|FR|TASK|REQ)\d{2}\b[^)\n]{0,12},)'),
     ],
     'th': [
         ('outside_author', r'ผู้ใช้(?:ขอ|สั่ง|ต้องการ)ให้|เจ้าของโครงการ(?:ขอ|สั่ง|ต้องการ)|กลุ่มควร(?:นำ|เติม|ตรวจ|ทำ)|สมาชิกแต่ละคนควร'),
@@ -24,8 +26,26 @@ RULES = {
         ('style_candidate', r'ทำการดำเนินการ|ดำเนินการทำการ|ในยุค(?:ดิจิทัล|ปัจจุบัน)ที่[^\n]{0,30}เปลี่ยนแปลงอย่างรวดเร็ว|ในโลกที่เปลี่ยนแปลงอย่างรวดเร็ว|ไม่เพียงแต่[^\n]{2,90}แต่ยัง|ไม่ใช่แค่[^\n]{2,90}แต่(?:ยัง)?|(?:ถือเป็น|นับเป็น)(?:ก้าว|จุดเปลี่ยน)สำคัญ|ศักยภาพอันไร้ขีดจำกัด|อย่างไร้ที่ติ|สุดพิเศษ|เหนือระดับ|อนาคตสดใสรออยู่|ก้าวไปสู่ความสำเร็จ|เป็นอีกหนึ่งทางเลือกที่น่าสนใจ|คุ้มค่าอย่างแน่นอน|ห้ามพลาด|อย่าพลาด|ถูกออกแบบมาเพื่อทำให้มั่นใจว่า|ทำให้มั่นใจว่า|เพื่อที่จะทำให้บรรลุ|เนื่องด้วยข้อเท็จจริงที่ว่า|เป็นสิ่งที่สำคัญที่จะต้องทราบว่า|คุณเคยสงสัยไหมว่า|จะเป็นอย่างไรถ้า|วันนี้เราจะมา|เดี๋ยวเราจะพาไป|ไปดูกันเลย|ท้ายที่สุดนี้'),
         ('format_slop', r'^\s*[-*]\s+\*\*[^*\n]{1,60}(?:[:：]\*\*|\*\*\s*[:：])|[✅🚀💡✨🌟🔥🎯]'),
         ('unsupported_guarantee', r'รับประกัน[^\n]{0,35}(?:AI detector|ตรวจจับ\s*AI)|ผ่าน\s*AI detector\s*(?:แน่นอน|100\s*%)|มนุษย์เขียน\s*100\s*%'),
+        ('plan_status_leak', r'(?:สถานะ\s*(?:ของ)?\s*(?:แผน|งาน|ข้อเสนอ|รายการ|issue|task)?\s*[:=-]?\s*(?:ยัง\s*)?(?:เป็น\s*)?(?:open|closed?|wip|tbd|todo)|\(\s*(?:open|closed?|wip|tbd)\s*\)|แผน(?:นี้|งานนี้|ดังกล่าว)?\s*(?:ยัง\s*)?(?:เป็น\s*|อยู่\s*ใน\s*สถานะ\s*)?(?:open|closed?)\b|ปิด\s*\(\s*closed?\s*\)|เปิด\s*\(\s*open\s*\))'),
+        ('internal_ref_leak', r'(?:file:///|[A-Za-z]:\\(?:Users|Windows|Project|Projects|Desktop|Documents)\\|/mnt/data/|/Users/[^/\s]+/|\([^)\n]*(?:หัวข้อ\s*\d+\s*,\s*L\d+|\bL\d+\b|\d{1,2}:\d{2}(?::\d{2})?\s*[-–]\s*\d{1,2}:\d{2}(?::\d{2})?)[^)\n]*\)|\([^)\n]*\b(?:SW|AI|FR|TASK|REQ)\d{2}\b[^)\n]*\))'),
     ],
 }
+UNIVERSAL_RULES = [
+    ('ai_artifact_leak', r'(?:\[cite(?:_start|_end)?\s*[:\]]|:codex-file-citation\{|\bturn\d+search\d+\b|\boaicite\b|\bcontentReference\b|【\d+†[^】]+】|utm_source=(?:chatgpt|openai|perplexity))'),
+    ('low_trust_source', r'https?://(?:[a-z0-9-]+\.)?(?:wikipedia\.org|pantip\.com|medium\.com|blogspot\.com|wordpress\.com|quora\.com|reddit\.com)\b'),
+]
+RAW_MARKDOWN_IN_BINARY_RE = re.compile(r'\*\*[^*\n]{1,120}\*\*|^\s*#{1,6}\s+\S|`[^`\n]{1,80}`')
+RAW_URL_RE = re.compile(r'https?://[^\s\)\]>"]+')
+REF_HEADING_RE = re.compile(
+    r'^\s*(?:#{1,6}\s+)?(?:\d+(?:\.\d+)*\.?\s*)?(?:เอกสารอ้างอิง|บรรณานุกรม|อ้างอิง|References?|Bibliography)\s*$',
+    re.I,
+)
+INTERNAL_FILE_IN_REF_RE = re.compile(
+    r'(?:\.(?:md|py|ipynb|xlsx|csv|txt|json|yaml|yml)\b|บันทึกการประชุม|แชท|chat\s*log|working\s*draft|ไฟล์ภายใน)',
+    re.I,
+)
+IEEE_CITE_RE = re.compile(r'\[(\d{1,3})\]')
+APA_CITE_RE = re.compile(r'\([A-Za-zก-๙][^\n()]{1,60},\s*(?:19|20|25)\d{2}[a-z]?\)')
 THAI_OPENER_CONNECTIVES_RE = re.compile(
     r'นอกจากนี้|อีกทั้ง|ยิ่งไปกว่านั้น|ดังนั้น|ด้วยเหตุนี้|ทั้งนี้|อย่างไรก็ตาม|อย่างไรก็ดี|ในขณะเดียวกัน|ในส่วนของ|สำหรับในด้าน'
 )
@@ -154,11 +174,120 @@ def _iter_thai_paragraphs(units):
         yield item
 
 
-def audit(units, language, author, audience='academic'):
+def _audit_citations(units, language, report_type, is_binary_doc):
+    findings = []
+    ref_idx = None
+    for idx, (_, raw_val) in enumerate(units):
+        val = normalize_for_audit(raw_val).strip()
+        if REF_HEADING_RE.match(val):
+            ref_idx = idx
+            break
+    body_units = units[:ref_idx] if ref_idx is not None else units
+    ref_units = units[ref_idx + 1:] if ref_idx is not None else []
+
+    if is_binary_doc:
+        for loc, raw_val in units:
+            val = normalize_for_audit(raw_val)
+            for match in RAW_MARKDOWN_IN_BINARY_RE.finditer(val):
+                findings.append({
+                    'location': loc,
+                    'category': 'ai_artifact_leak',
+                    'language': language,
+                    'match': match.group(0),
+                    'excerpt': val[max(0, match.start()-40):match.end()+80],
+                })
+
+    # Bare URLs in body prose (outside reference list)
+    for loc, raw_val in body_units:
+        val = normalize_for_audit(raw_val)
+        for match in RAW_URL_RE.finditer(val):
+            findings.append({
+                'location': loc,
+                'category': 'raw_url_review',
+                'language': language,
+                'match': match.group(0),
+                'excerpt': val[max(0, match.start()-40):match.end()+80],
+            })
+
+    # Check IEEE [N] and APA (Author, Year) pairing
+    body_ieee = set()
+    body_apa_hits = 0
+    first_cite_loc = None
+    for loc, raw_val in body_units:
+        val = normalize_for_audit(raw_val)
+        for m in IEEE_CITE_RE.finditer(val):
+            body_ieee.add(m.group(1))
+            if first_cite_loc is None:
+                first_cite_loc = loc
+        hits = APA_CITE_RE.findall(val)
+        if hits:
+            body_apa_hits += len(hits)
+            if first_cite_loc is None:
+                first_cite_loc = loc
+
+    if ref_idx is None:
+        if report_type == 'academic' or body_ieee or body_apa_hits:
+            findings.append({
+                'location': first_cite_loc or 'document',
+                'category': 'citation_review',
+                'language': language,
+                'match': f'missing_references_section (ieee={len(body_ieee)}, apa={body_apa_hits})',
+                'excerpt': 'Found in-text citations or academic report type without a References / เอกสารอ้างอิง section.',
+            })
+        return findings
+
+    ref_ieee = set()
+    for loc, raw_val in ref_units:
+        val = normalize_for_audit(raw_val).strip()
+        if not val:
+            continue
+        m = re.match(r'^\[(\d{1,3})\]', val)
+        if m:
+            ref_ieee.add(m.group(1))
+        if report_type == 'academic':
+            internal = INTERNAL_FILE_IN_REF_RE.search(val)
+            if internal:
+                findings.append({
+                    'location': loc,
+                    'category': 'citation_review',
+                    'language': language,
+                    'match': internal.group(0),
+                    'excerpt': val[:160],
+                })
+
+    if body_ieee and ref_ieee:
+        missing_in_refs = sorted(body_ieee - ref_ieee, key=int)
+        unused_in_body = sorted(ref_ieee - body_ieee, key=int)
+        if missing_in_refs:
+            findings.append({
+                'location': 'references',
+                'category': 'citation_review',
+                'language': language,
+                'match': f'ieee_cited_but_missing_in_refs: {missing_in_refs}',
+                'excerpt': 'In-text numeric citation(s) have no matching entry in the References section.',
+            })
+        if unused_in_body:
+            findings.append({
+                'location': 'references',
+                'category': 'citation_review',
+                'language': language,
+                'match': f'ieee_in_refs_but_unused: {unused_in_body}',
+                'excerpt': 'Reference entry/entries are not cited in the report body.',
+            })
+
+    return findings
+
+
+def audit(units, language, author, audience='academic', report_type='auto', is_binary_doc=False):
+    effective_type = report_type if report_type != 'auto' else ('stakeholder' if audience == 'stakeholder' else 'project')
     findings = []
     languages = ['th', 'en'] if language == 'both' else [language]
     for location, raw_value in units:
         value = normalize_for_audit(raw_value)
+        for category, pattern in UNIVERSAL_RULES:
+            for match in re.finditer(pattern, value, re.I):
+                findings.append({'location': location, 'category': category, 'language': language,
+                    'match': match.group(0), 'excerpt': value[max(0, match.start()-55):match.end()+100]})
         for lang in languages:
             rules = list(RULES[lang])
             if audience == 'stakeholder':
@@ -184,6 +313,7 @@ def audit(units, language, author, audience='academic'):
                     'match': f'{terms} ({len(matches)} in paragraph)',
                     'excerpt': paragraph[start:end],
                 })
+    findings.extend(_audit_citations(units, language, effective_type, is_binary_doc))
     return findings
 
 
@@ -194,17 +324,19 @@ def main(argv=None):
     parser.add_argument('--language', choices=['th', 'en', 'both'], default=default_language)
     parser.add_argument('--author', choices=['group', 'individual', 'impersonal'], default='group')
     parser.add_argument('--audience', choices=['academic', 'stakeholder'], default='academic')
+    parser.add_argument('--report-type', choices=['auto', 'academic', 'project', 'stakeholder'], default='auto')
     parser.add_argument('--output', type=Path, help='Optional JSON output file; input is never changed.')
     args = parser.parse_args(argv)
     try:
         units = extract_units(args.report)
         if not any(value.strip() for _, value in units):
             raise ValueError('No report text was extracted. An empty scan cannot establish a clean report.')
-        findings = audit(units, args.language, args.author, args.audience)
+        is_binary_doc = args.report.suffix.lower() in {'.docx', '.pdf'}
+        findings = audit(units, args.language, args.author, args.audience, args.report_type, is_binary_doc)
     except (OSError, ValueError, KeyError, ET.ParseError, BadZipFile) as exc:
         parser.exit(2, f'Cannot audit report: {exc}\n')
     result = {'file': str(args.report.resolve()), 'language': args.language, 'author': args.author,
-        'audience': args.audience, 'units_read': len(units), 'review_candidates': len(findings),
+        'audience': args.audience, 'report_type': args.report_type, 'units_read': len(units), 'review_candidates': len(findings),
         'interpretation': 'Review candidates only. Check context, quotations, references, forms, disclosure requirements and real actors. Zero matches does not prove factual correctness, authorship, natural prose or visual quality.',
         'findings': findings}
     rendered = json.dumps(result, ensure_ascii=False, indent=2)

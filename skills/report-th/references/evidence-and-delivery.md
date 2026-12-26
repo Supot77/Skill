@@ -22,6 +22,12 @@ If a required result is unavailable, continue with supported sections and state 
 - Prefer canonical usable URLs without tracking parameters. Do not remove signed-access parameters needed for a resource to work. Separate access needed for reading from access needed to execute or edit.
 - Check links using the available connector or browser when access matters. Finding a URL in a file is not evidence that it works. A public repository does not imply that its dataset or private Drive folder is available to an assessor.
 - Cite the page or artifact that supports the associated claim. Preserve verified author, title, date and publication details; never invent a DOI or fill bibliographic gaps by guessing. Apply the requested style consistently to in-text citations and the reference list. Use citation-formatter-th for APA/MLA/Chicago work when it is available and appropriate, including for English references.
+- Match citation format to the report type so internal artifacts never masquerade as formal references:
+
+| Report type | In-body citation | Reference section | Avoid |
+| --- | --- | --- | --- |
+| Academic / research (`--report-type academic`) | Consistent APA 7 `(Author, Year)` or IEEE `[N]` paired 1-to-1 with the end list | Formal Bibliography / เอกสารอ้างอิง with verified scholarly/official sources only | Mixing `.md`/`.py`/`.xlsx`/meeting notes into References; bare URLs in prose; Wikipedia/blogs as primary evidence; fabricated DOIs |
+| Project / client / stakeholder (`--report-type project` or `stakeholder`) | Plain mention of the official policy, standard, law, or named deliverable (no academic clutter tags) | Short external-sources/standards list or separate deliverable-links table/appendix | Academic-style internal codes `(SW01, AI04)`, line numbers `(L40)`, audio timestamps, or tracker statuses (`open`/`close`/`closed`) inside narrative prose |
 
 ## Actual screenshots and monitoring
 
